@@ -1,25 +1,15 @@
-#include <unordered_map>
-#include <vector>
-
 class Solution {
 public:
-    std::vector<int> arrayChange(std::vector<int>& nums, std::vector<std::vector<int>>& operations) {
-        std::unordered_map<int, int> indexMap;
-        for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
-            indexMap[nums[i]] = i;
+    vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& op) {
+        unordered_map<int, int> mp;
+        for(int i=0;i<nums.size();i++){
+            mp[nums[i]] = i;
         }
-
-        for (const auto& op : operations) {
-            int oldVal = op[0];
-            int newVal = op[1];
-
-            int idx = indexMap[oldVal];
-            nums[idx] = newVal;
-
-            indexMap.erase(oldVal);
-            indexMap[newVal] = idx;
+        for(int j=0;j<op.size();j++){
+            int idx = mp[op[j][0]];
+            nums[idx] = op[j][1];
+            mp[op[j][1]] = idx;
         }
-
         return nums;
     }
 };
